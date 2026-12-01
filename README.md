@@ -1,3 +1,9 @@
+# MERNTASKS-cliente
+
+Fork histórico de una interfaz de gestión de tareas con React, Axios y React Router. Los scripts originales se conservan a continuación. No se ha comprobado el funcionamiento actual ni la disponibilidad del servidor asociado; utilizar un entorno aislado y revisar dependencias. Se conserva la atribución y el historial del fork.
+
+## Documentación original
+
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 
 ## Available Scripts
