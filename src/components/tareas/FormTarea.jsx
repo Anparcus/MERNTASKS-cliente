@@ -45,7 +45,7 @@ const FormTarea = () => {
         })
     }
 
-    const onSubmit = e => {
+    const onSubmit = async e => {
         e.preventDefault();
 
         // validar
@@ -57,17 +57,14 @@ const FormTarea = () => {
         // Si es edición o si es nueva tarea
         if(tareaseleccionada === null ) {
             // agregar la nueva tarea al state de tareas
-            tarea.proyecto = proyectoActual._id;
-            agregarTarea(tarea);
+            await agregarTarea({...tarea, proyecto: proyectoActual._id});
         } else {
             // actualizar tarea existente
-            actualizarTarea(tarea);
+            await actualizarTarea({...tarea, proyecto: proyectoActual._id});
 
             // Elimina tareaseleccionada del state
             limpiarTarea();
         }
-        // Obtener y filtrar las tareas del proyecto actual
-        obtenerTareas(proyectoActual.id);
 
         // reiniciar el form
         guardarTarea({

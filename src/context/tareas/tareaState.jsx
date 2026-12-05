@@ -23,39 +23,38 @@ const TareaState = props => {
 
     // Crear dispatch y state
     const [state, dispatch] = useReducer(TareaReducer, initialState);
+    const latestRequest = React.useRef(0);
 
     // Crear las funciones
 
     // Obtener las tareas de un proyecto
     const obtenerTareas = async proyecto => {
-
-        console.log(proyecto);
+        const request = ++latestRequest.current;
+        dispatch({type: TAREAS_PROYECTO, payload: []});
+        dispatch({type: LIMPIAR_TAREA});
 
         try {
             const resultado = await clienteAxios.get('/api/tareas', { params: { proyecto }});
-            console.log(resultado);
+            if (request !== latestRequest.current) return;
+
             dispatch({
                 type: TAREAS_PROYECTO,
-                payload: resultado.data.tareas
+                payload: Array.isArray(resultado.data.tareas) ? resultado.data.tareas : []
             })
-        } catch (error) {
-            console.log(error);
-        }
+        } catch (error) { /* request failed; preserve confirmed state */ }
     }
 
     // Agregar una tarea al proyecto seleccionado
     const agregarTarea = async tarea => {
-        console.log(tarea);
+
         try {
             const resultado = await clienteAxios.post('/api/tareas', tarea);
-            console.log(resultado);
+
             dispatch({
                 type: AGREGAR_TAREA,
-                payload: tarea
+                payload: resultado.data.tarea
             })
-        } catch (error) {
-            console.log(error);
-        }
+        } catch (error) { /* request failed; preserve confirmed state */ }
     }
 
     // Valida y muestra un error en caso de que sea necesario
@@ -73,9 +72,7 @@ const TareaState = props => {
                 type: ELIMINAR_TAREA,
                 payload: id
             })
-        } catch (error) {
-            console.log(error)
-        }
+        } catch (error) { /* request failed; preserve confirmed state */ }
     }
 
     // Edita o modifica una tarea
@@ -88,9 +85,7 @@ const TareaState = props => {
                 type: ACTUALIZAR_TAREA,
                 payload: resultado.data.tarea
             })
-        } catch (error) {
-            console.log(error);
-        }
+        } catch (error) { /* request failed; preserve confirmed state */ }
     }
 
     // Extrae una tarea para edición

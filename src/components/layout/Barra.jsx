@@ -1,4 +1,4 @@
-import React, {useContext, useEffect} from 'react';
+import React, {useContext} from 'react';
 import AuthContext from '../../context/autenticacion/authContext';
 
 
@@ -6,12 +6,8 @@ const Barra = () => {
 
     // Extraer la información de autenticación
     const authContext = useContext(AuthContext);
-    const { usuario, usuarioAutenticado, cerrarSesion  } = authContext;
+    const { usuario, cerrarSesion  } = authContext;
 
-    useEffect(() => {
-        usuarioAutenticado();
-        // eslint-disable-next-line
-    }, []);
 
 
 
