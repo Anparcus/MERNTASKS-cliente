@@ -19,10 +19,10 @@ const ListadoProyectos = () => {
         if(mensaje) {
             mostrarAlerta(mensaje.msg, mensaje.categoria);
         }
-
-        obtenerProyectos();
         // eslint-disable-next-line
     }, [mensaje]);
+
+    useEffect(() => { obtenerProyectos(); }, []);
 
     // revisar si proyectos tiene contenido
     if(proyectos.length === 0 ) return <p>No hay proyectos, comienza creando uno</p>;

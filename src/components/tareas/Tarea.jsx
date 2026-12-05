@@ -17,20 +17,10 @@ const Tarea = ({tarea}) => {
     const [proyectoActual] = proyecto;
  
     // Función que se ejecuta cuando el usuario presiona el btn de eliminar tarea
-    const tareaEliminar = id => {
-        eliminarTarea(id, proyectoActual._id);
-        obtenerTareas(proyectoActual.id)
-    }
+    const tareaEliminar = id => eliminarTarea(id, proyectoActual._id);
 
     // Función que modifica el estado de las tareas
-    const cambiarEstado = tarea => {
-        if(tarea.estado) {
-            tarea.estado = false;
-        } else {
-            tarea.estado = true
-        }
-        actualizarTarea(tarea);
-    }
+    const cambiarEstado = tarea => actualizarTarea({...tarea, proyecto: proyectoActual._id, estado: !tarea.estado});
 
     // Agrega una tarea actual cuando el usuario desea editarla
     const seleccionarTarea = tarea => {

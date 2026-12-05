@@ -42,7 +42,7 @@ const ProyectoState = props => {
 
             dispatch({
                 type: OBTENER_PROYECTOS,
-                payload: resultado.data.proyectos
+                payload: Array.isArray(resultado.data.proyectos) ? resultado.data.proyectos : []
             })
         } catch (error) {
             const alerta = {
@@ -62,7 +62,7 @@ const ProyectoState = props => {
 
         try {
             const resultado = await clienteAxios.post('/api/proyectos', proyecto);
-            console.log(resultado);
+
             // Insertar el proyecto en el state
             dispatch({
                 type: AGREGAR_PROYECTO,
